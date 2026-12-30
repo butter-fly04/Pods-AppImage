@@ -11,11 +11,12 @@ export ICON=/usr/share/icons/hicolor/scalable/apps/com.github.marhkb.Pods.svg
 export DESKTOP=/usr/share/applications/com.github.marhkb.Pods.desktop
 
 # Deploy dependencies
-quick-sharun \
-	/usr/bin/pods                             \
-	/usr/share/pods                           \
-	/usr/share/icons/com.github.marhkb.Pods   \
-	/usr/share/icons/Adwaita
+set -- /usr/bin/pods /usr/share/pods /usr/share/icons/Adwaita
+# Releases after v3.3.0 also install their own icon theme
+if [ -d /usr/share/icons/com.github.marhkb.Pods ]; then
+	set -- "$@" /usr/share/icons/com.github.marhkb.Pods
+fi
+quick-sharun "$@"
 
 # Additional changes can be done in between here
 
